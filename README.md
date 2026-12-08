@@ -1,3 +1,5 @@
+Yes this is vibecoded :)
+
 # NixOS Configuration
 
 A NixOS desktop configuration for gaming, development and everyday use, without Home Manager.
