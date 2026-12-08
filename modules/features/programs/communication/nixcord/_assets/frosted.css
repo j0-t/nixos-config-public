@@ -1,0 +1,51 @@
+/**
+ * @name Transparent Discord
+ * @version 1.0
+ */
+
+/* Transparent window */
+html,
+body,
+#app-mount,
+[class^="appMount_"],
+[class^="app_"],
+[class^="bg_"],
+[class^="layers_"],
+[class^="layer_"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Discord background variables */
+.theme-dark {
+  --background-base-lowest: rgba(0, 0, 0, 0.35) !important;
+  --background-base-lower: rgba(0, 0, 0, 0.35) !important;
+  --background-base-low: rgba(0, 0, 0, 0.35) !important;
+
+  --background-surface-high: rgba(0, 0, 0, 0.35) !important;
+  --background-surface-higher: rgba(0, 0, 0, 0.35) !important;
+  --background-surface-highest: rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Translucent Discord top bar */
+.visual-refresh [class*="base_"] > [class*="bar_"] {
+  background: rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Remove backgrounds from individual icon containers */
+.visual-refresh [class*="trailing_"],
+.visual-refresh [class*="systemBar_"] {
+  background: transparent !important;
+}
+
+/* Read channels */
+.visual-refresh [class*="wrapper__2ea32"]:not(
+  [class*="modeUnread"]
+):not(
+  [class*="modeSelected"]
+):not(
+  [class*="modeMuted"]
+) [class*="name__2ea32"] {
+  color: rgba(255, 255, 255, 1.0) !important;
+}

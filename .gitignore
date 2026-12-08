@@ -1,0 +1,18 @@
+# Nix build outputs
+result
+result-*
+
+# Editor files
+*.swp
+*.swo
+*~
+.direnv/
+
+# Secrets
+.env
+.env.*
+secrets/
+*.key
+*.pem
+
+depreciated/

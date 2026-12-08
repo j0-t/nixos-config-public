@@ -1,0 +1,43 @@
+{
+  self,
+  inputs,
+  ...
+}:
+{
+  programModules.<group>.<name> =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
+      config = lib.mkIf config.features.programs.<group>.<name>.enable {
+        environment.systemPackages = [
+          self.packages.${pkgs.stdenv.hostPlatform.system}.<name>
+        ];
+      };
+    };
+
+  perSystem =
+    { pkgs, ... }:
+    {
+      packages.<name> = inputs.wrapper-modules.lib.wrapPackage {
+        inherit pkgs;
+
+        package = pkgs.<name>;
+
+        # Environment variables
+        env = { };
+
+        # Command-line flags
+        flags = { };
+
+        # Additional command-line arguments
+        args = [ ];
+
+        # Runtime dependencies
+        runtimePkgs = [ ];
+      };
+    };
+}
